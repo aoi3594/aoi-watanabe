@@ -6,7 +6,7 @@
   title: { en: "Furuichi Award", ja: "古市公威賞" }
   org: { en: "Department of Civil Engineering, The University of Tokyo", ja: "東京大学 工学系研究科 社会基盤学専攻" }
   detail: { en: 'Best master''s thesis award. "Incorporating the Ising Model into Vacant Lot Pattern Formation"', ja: "最優秀修士論文賞．修士論文「イジング模型を導入した空地パターン形成モデル」" }
-  url: { en: "https://webpark2047.sakura.ne.jp/english/Award.html#f34", ja: "https://webpark2047.sakura.ne.jp/japanese/syou.html#f34" }
+  url: { en: "https://utcivil.org/awards.html", ja: "https://utcivil.org/awards.html" }
   links:
     - { label: { en: "Thesis", ja: "修士論文" }, url: { en: "http://bin.t.u-tokyo.ac.jp/paper_in_e.php#2", ja: "http://bin.t.u-tokyo.ac.jp/paper_in.php#2" } }
 
@@ -15,7 +15,7 @@
   title: { en: "Tanabe Award", ja: "田辺朔郎賞" }
   org: { en: "Department of Civil Engineering, The University of Tokyo", ja: "東京大学 工学部 社会基盤学科" }
   detail: { en: 'Best bachelor''s thesis award. "A Potential Game Approach to Self-organization in Asymmetric Facility Location"', ja: "最優秀卒業論文賞．卒業論文「ポテンシャル・ゲームによる非対称立地の秩序解析」" }
-  url: { en: "http://park.itc.u-tokyo.ac.jp/CEalum/japanese/syou.html#t32", ja: "http://park.itc.u-tokyo.ac.jp/CEalum/japanese/syou.html#t32" }
+  url: { en: "https://utcivil.org/awards.html", ja: "https://utcivil.org/awards.html" }
   links:
     - { label: { en: "Thesis", ja: "卒業論文" }, url: { en: "http://bin.t.u-tokyo.ac.jp/paper_in_e.php#3", ja: "http://bin.t.u-tokyo.ac.jp/paper_in.php#3" } }
 
