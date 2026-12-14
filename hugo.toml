@@ -1,5 +1,5 @@
 # 公開時は GitHub Actions が baseURL を正しい値に置き換えます
-baseURL = "https://example.org/"
+baseURL = "https://aoi-watanabe.com/"
 title = "Aoi Watanabe"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
