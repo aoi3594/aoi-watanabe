@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="intro">
+  {{ $photo := site.Params.photo }}
+  {{ if and $photo (fileExists (printf "static/%s" $photo)) }}
+    <img class="portrait" src="{{ $photo | relURL }}" alt="{{ site.Params.name }}" width="160" height="160">
+  {{ end }}
+  <div class="intro-text">
+    <h1>{{ site.Params.name }} <span class="h1-alt">{{ site.Params.altName }}</span></h1>
+    {{ .Content }}
+    {{ with .Keywords }}
+      <p class="keywords"><span class="label">{{ i18n "keywords" }}</span>
+        {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+      </p>
+    {{ end }}
+    {{ partial "contact.html" . }}
+  </div>
+</section>
+
+<section>
+  <h2>{{ i18n "updates" }}</h2>
+  <ul class="news">
+    {{ $lang := site.Language.Lang }}
+    {{ range hugo.Data.news }}
+      <li>
+        <time datetime="{{ .date }}">{{ (time.AsTime .date).Format (i18n "dateFormat") }}</time>
+        <span>{{ index . $lang }}{{ with .url }} <a href="{{ . }}" class="more">[link]</a>{{ end }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

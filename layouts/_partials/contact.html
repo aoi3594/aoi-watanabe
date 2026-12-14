@@ -1,0 +1,5 @@
+<p class="contact">
+  <span class="label">{{ i18n "contact" }}</span> {{ site.Params.email }}
+  <br>
+  {{ range $i, $l := site.Params.links }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}
+</p>

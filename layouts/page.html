@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .File.ContentBaseName "profile" }}
+    <h2>{{ i18n "contact" }}</h2>
+    {{ partial "contact.html" . }}
+  {{ end }}
+</article>
+{{ end }}

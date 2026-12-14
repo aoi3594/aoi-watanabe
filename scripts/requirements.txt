@@ -1,0 +1,2 @@
+hugo==0.172.1
+bibtexparser==2.1.0

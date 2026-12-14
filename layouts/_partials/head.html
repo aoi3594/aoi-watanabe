@@ -1,0 +1,33 @@
+{{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+<title>{{ $title }}</title>
+{{ $desc := .Description | default site.Params.description }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+{{ range .AllTranslations }}{{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}
+<meta property="og:type" content="{{ cond .IsHome "profile" "website" }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ cond (eq site.Language.Lang "ja") "ja_JP" "en_US" }}">
+{{ $css := resources.Get "css/style.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ if .IsHome }}
+<script type="application/ld+json">
+{{ $sameAs := slice }}{{ range site.Params.links }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" "Aoi Watanabe"
+  "alternateName" "渡邉 葵"
+  "url" .Permalink
+  "jobTitle" "Researcher"
+  "affiliation" (dict "@type" "Organization" "name" "Toyota Central R&D Labs., Inc." "url" "https://www.tytlabs.co.jp/en/")
+  "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "The University of Tokyo")
+  "knowsAbout" (slice "Transportation" "Behavioral modeling" "Traffic assignment" "Perturbed utility models")
+  "sameAs" $sameAs
+  | jsonify | safeJS }}
+</script>
+{{ end }}

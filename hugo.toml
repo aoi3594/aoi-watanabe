@@ -1,0 +1,80 @@
+# 公開時は GitHub Actions が baseURL を正しい値に置き換えます
+baseURL = "https://example.org/"
+title = "Aoi Watanabe"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  email = "Aoi.Watanabe.ub [at] mosk.tytlabs.co.jp"
+  # プロフィール写真を static/images/profile.jpg に置くとトップページに表示されます
+  photo = "images/profile.jpg"
+  [[params.links]]
+    name = "Google Scholar"
+    url = "https://scholar.google.co.jp/citations?user=2kgw07cAAAAJ"
+  [[params.links]]
+    name = "ResearchGate"
+    url = "https://www.researchgate.net/profile/Aoi-Watanabe-5"
+  [[params.links]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/aoi-watanabe-00282a161"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+    title = "Aoi Watanabe"
+    [languages.en.params]
+      name = "Aoi Watanabe"
+      altName = "渡邉 葵"
+      description = "Aoi Watanabe is a researcher at Toyota Central R&D Labs., working on transportation, behavioral modeling, traffic assignment and perturbed utility models."
+    [[languages.en.menus.main]]
+      name = "Home"
+      pageRef = "/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "Profile"
+      pageRef = "/profile"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Publications"
+      pageRef = "/publications"
+      weight = 3
+    [[languages.en.menus.main]]
+      name = "Awards"
+      pageRef = "/awards"
+      weight = 4
+
+  [languages.ja]
+    label = "日本語"
+    locale = "ja"
+    weight = 2
+    title = "渡邉 葵"
+    [languages.ja.params]
+      name = "渡邉 葵"
+      altName = "Aoi Watanabe"
+      description = "渡邉 葵（豊田中央研究所 研究員）のウェブサイト。都市と交通、行動モデル、交通量配分、摂動効用モデルの研究。"
+    [[languages.ja.menus.main]]
+      name = "ホーム"
+      pageRef = "/"
+      weight = 1
+    [[languages.ja.menus.main]]
+      name = "プロフィール"
+      pageRef = "/profile"
+      weight = 2
+    [[languages.ja.menus.main]]
+      name = "発表"
+      pageRef = "/publications"
+      weight = 3
+    [[languages.ja.menus.main]]
+      name = "受賞"
+      pageRef = "/awards"
+      weight = 4
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[sitemap]
+  changeFreq = "monthly"

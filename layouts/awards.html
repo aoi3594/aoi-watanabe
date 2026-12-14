@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $lang := site.Language.Lang }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ range slice (dict "key" "paper" "label" "paperAwards") (dict "key" "project" "label" "projectAwards") }}
+    {{ $items := where hugo.Data.awards "section" .key }}
+    {{ if $items }}
+      <h2>{{ i18n .label }}</h2>
+      <ul class="awards">
+        {{ range $items }}
+          <li>
+            <time>{{ (time.AsTime (printf "%s-01" .date)).Format (i18n "monthFormat") }}</time>
+            <div>
+              <strong>{{ index .title $lang }}</strong>
+              {{ with index .org $lang }}<br><span class="org">{{ . }}</span>{{ end }}
+              <br>{{ index .detail $lang }}
+              {{ with .coauthors }}<br><span class="with">{{ i18n "with" }} {{ index . $lang }}</span>{{ end }}
+              {{ with .links }}<br>{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ index $l.url $lang }}">{{ index $l.label $lang }}</a>{{ end }}{{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+</article>
+{{ end }}

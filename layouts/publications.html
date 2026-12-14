@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ range hugo.Data.publications }}
+    <h2>{{ i18n (printf "cat_%s" .category) }} <span class="count">({{ len .items }})</span></h2>
+    <ol class="pubs">
+      {{ range .items }}
+        <li>
+          <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if $a.self }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}</span>
+          ({{ .year }}).
+          {{ if .url }}<a class="title" href="{{ .url }}">{{ .title }}</a>{{ else }}<span class="title">{{ .title }}</span>{{ end }}{{ if not (findRE `[?!？！。]$` .title) }}.{{ end }}
+          {{ with .venue }}<em>{{ . }}</em>{{ end }}{{ with .location }}, {{ . }}{{ end }}{{ with .note }} ({{ . }}){{ end }}.
+        </li>
+      {{ end }}
+    </ol>
+  {{ end }}
+</article>
+{{ end }}
