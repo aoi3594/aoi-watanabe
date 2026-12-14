@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
   {{ .Content }}
   {{ range hugo.Data.publications }}
-    <h2>{{ i18n (printf "cat_%s" .category) }} <span class="count">({{ len .items }})</span></h2>
+    <h2>{{ i18n (printf "cat_%s" .category) }}</h2>
     <ol class="pubs">
       {{ range .items }}
         <li>

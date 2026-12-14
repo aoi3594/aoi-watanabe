@@ -11,7 +11,7 @@
           <li>
             <time>{{ (time.AsTime (printf "%s-01" .date)).Format (i18n "monthFormat") }}</time>
             <div>
-              <strong>{{ index .title $lang }}</strong>
+              {{ $t := index .title $lang }}{{ with .url }}<a href="{{ index . $lang }}"><strong>{{ $t }}</strong></a>{{ else }}<strong>{{ $t }}</strong>{{ end }}
               {{ with index .org $lang }}<br><span class="org">{{ . }}</span>{{ end }}
               <br>{{ index .detail $lang }}
               {{ with .coauthors }}<br><span class="with">{{ i18n "with" }} {{ index . $lang }}</span>{{ end }}

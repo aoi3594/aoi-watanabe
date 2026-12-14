@@ -1,6 +1,6 @@
 # 公開時は GitHub Actions が baseURL を正しい値に置き換えます
 baseURL = "https://aoi-watanabe.com/"
-title = "Aoi Watanabe"
+title = "Aoi Watanabe | 渡邉 葵"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
@@ -25,7 +25,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     label = "English"
     locale = "en"
     weight = 1
-    title = "Aoi Watanabe"
+    title = "Aoi Watanabe | 渡邉 葵"
     [languages.en.params]
       name = "Aoi Watanabe"
       altName = "渡邉 葵"
@@ -51,7 +51,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     label = "日本語"
     locale = "ja"
     weight = 2
-    title = "渡邉 葵"
+    title = "Aoi Watanabe | 渡邉 葵"
     [languages.ja.params]
       name = "渡邉 葵"
       altName = "Aoi Watanabe"
