@@ -20,7 +20,7 @@ DST = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "publications.
 # 自分の名前（太字にする）
 SELF_NAMES = {("watanabe", "aoi"), ("渡邉", "葵"), ("渡辺", "葵")}
 
-CATEGORIES = ["preprint", "journal", "conference", "nonrefereed", "other"]
+CATEGORIES = ["preprint", "journal", "conference", "nonrefereed", "patent", "other"]
 TYPE_DEFAULT = {
     "article": "journal",
     "inproceedings": "conference",
@@ -29,6 +29,7 @@ TYPE_DEFAULT = {
     "unpublished": "preprint",
     "online": "preprint",
     "techreport": "preprint",
+    "patent": "patent",
 }
 CJK = re.compile(r"[぀-ヿ㐀-鿿]")
 
@@ -62,6 +63,8 @@ def category_of(entry) -> str:
 
 
 def venue_of(entry) -> str:
+    if entry["ENTRYTYPE"] == "patent":
+        return clean(entry.get("number", ""))
     parts = []
     main = entry.get("journal") or entry.get("booktitle") or entry.get("howpublished") or entry.get("publisher")
     if main:
@@ -97,8 +100,10 @@ def main() -> None:
             "authors": authors,
             "title": clean(fields.get("title", "")),
             "venue": venue_of(fields),
+            "venue_en": clean(fields.get("numberen", "")),
             "location": clean(fields.get("address", "")),
             "note": clean(fields.get("note", "")),
+            "date": clean(fields.get("date", "")),
             "url": url,
             "order": order,
         })

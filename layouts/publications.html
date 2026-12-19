@@ -10,7 +10,7 @@
           <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if $a.self }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}</span>
           ({{ .year }}).
           {{ if .url }}<a class="title" href="{{ .url }}">{{ .title }}</a>{{ else }}<span class="title">{{ .title }}</span>{{ end }}{{ if not (findRE `[?!？！。]$` .title) }}.{{ end }}
-          {{ with .venue }}<em>{{ . }}</em>{{ end }}{{ with .location }}, {{ . }}{{ end }}{{ with .note }} ({{ . }}){{ end }}.
+          {{ $venue := .venue }}{{ if and (eq site.Language.Lang "en") .venue_en }}{{ $venue = .venue_en }}{{ end }}{{ with $venue }}<em>{{ . }}</em>{{ end }}{{ with .location }}, {{ . }}{{ end }}{{ if and (eq .category "patent") .date }}, {{ printf (i18n "publishedOn") ((time.AsTime .date).Format (i18n "dateFormat")) }}{{ end }}{{ with .note }} ({{ . }}){{ end }}.
         </li>
       {{ end }}
     </ol>
