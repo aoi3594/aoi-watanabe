@@ -1,18 +1,35 @@
 {{ define "main" }}
-<section class="intro">
+<section class="hero">
   {{ $photo := site.Params.photo }}
   {{ if and $photo (fileExists (printf "static/%s" $photo)) }}
-    <img class="portrait" src="{{ $photo | relURL }}" alt="{{ site.Params.name }}" width="160" height="160">
+    <img class="portrait" src="{{ $photo | relURL }}" alt="{{ site.Params.name }}" width="168" height="168">
   {{ end }}
-  <div class="intro-text">
-    <h1>{{ site.Params.name }} <span class="h1-alt">{{ site.Params.altName }}</span></h1>
-    {{ .Content }}
-    {{ with .Keywords }}
-      <p class="keywords"><span class="label">{{ i18n "keywords" }}</span>
-        {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
-      </p>
+  <div class="hero-id">
+    <h1>{{ site.Params.name }}</h1>
+    <p class="hero-alt">{{ site.Params.altName }}</p>
+  </div>
+    {{ with .Params.affiliations }}
+      <ul class="affil">
+        {{ range . }}
+          <li{{ if .past }} class="past"{{ end }}>
+            <span class="affil-role">{{ .role }}</span>
+            {{ if .url }}<a class="affil-org" href="{{ .url }}">{{ .org }}</a>{{ else }}<span class="affil-org">{{ .org }}</span>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
     {{ end }}
-    {{ partial "contact.html" . }}
+</section>
+
+<section class="about">
+  {{ with .Content }}<div class="statement">{{ . }}</div>{{ end }}
+  {{ with .Keywords }}
+    <ul class="tags" aria-label="{{ i18n "keywords" }}">
+      {{ range . }}<li class="tag">{{ . }}</li>{{ end }}
+    </ul>
+  {{ end }}
+  <div class="link-row">
+    <span class="pill pill-mail" title="{{ i18n "contact" }}">✉ {{ site.Params.email }}</span>
+    {{ range site.Params.links }}<a class="pill" href="{{ .url }}">{{ .name }}</a>{{ end }}
   </div>
 </section>
 

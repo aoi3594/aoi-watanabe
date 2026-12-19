@@ -17,10 +17,12 @@
         {{ range site.Menus.main }}
           <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ end }}
+      </nav>
+      <div class="lang">
         {{ range .Translations }}
           <a class="lang-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
         {{ end }}
-      </nav>
+      </div>
     </div>
   </header>
   <main class="wrap">
