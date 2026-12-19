@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 更新情報の「直近2年」を自動で進めるため、毎月1日にも作り直す
+  schedule:
+    - cron: "17 3 1 * *"
 
 permissions:
   contents: read

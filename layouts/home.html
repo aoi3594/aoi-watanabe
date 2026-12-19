@@ -35,9 +35,14 @@
 
 <section>
   <h2>{{ i18n "updates" }}</h2>
-  {{ $n := 6 }}
-  {{ partial "news.html" (first $n hugo.Data.news) }}
-  {{ with after $n hugo.Data.news }}
+  {{/* 直近2年分をトップに表示し、それより前は折りたたむ */}}
+  {{ $cutoff := now.AddDate -2 0 0 }}
+  {{ $recent := slice }}{{ $older := slice }}
+  {{ range hugo.Data.news }}
+    {{ if ge (time.AsTime .date).Unix $cutoff.Unix }}{{ $recent = $recent | append . }}{{ else }}{{ $older = $older | append . }}{{ end }}
+  {{ end }}
+  {{ partial "news.html" $recent }}
+  {{ with $older }}
     <details class="news-more">
       <summary>{{ i18n "earlierUpdates" }}</summary>
       {{ partial "news.html" . }}
