@@ -1,47 +1,67 @@
-# 「Updates / 更新情報」の一覧。英語と日本語を1か所に並べて書きます。
-# 新しいものを上に追加してください。url は空でもかまいません。
+# 「Updates / 更新情報」の一覧。新しいものを上に追加してください。
+#
+#   date:  日付（YYYY-MM-DD）
+#   type:  talk（学会発表） / seminar（セミナー） / paper（論文） / preprint（プレプリント） / visit（滞在・所属）
+#   title: 1行目に太字で出る内容。英語と日本語で同じなら文字列1つ、違うなら { en: ..., ja: ... }
+#   venue: 2行目に小さく出る内容（学会名・場所・掲載誌など）。書き方は title と同じ
+#   url:   title に張るリンク（なければ省略）
+#
+# トップページには新しい順に6件まで表示し、それより前は「過去の更新情報」に折りたたまれます。
 
 - date: 2026-09-29
+  type: talk
+  title: Activity and Travel Pattern Scheduling with A Perturbed Utility Route Choice Model
+  venue: hEART2026, Paris, France
   url: https://heart-web.org/abstracts/2026/paper_36.html
-  en: 'Presented at hEART2026: 14th Symposium of the European Association for Research in Transportation, Paris, France. "Activity and Travel Pattern Scheduling with A Perturbed Utility Route Choice Model."'
-  ja: '学会発表しました＠hEART2026: 14th Symposium of the European Association for Research in Transportation, Paris, France. "Activity and Travel Pattern Scheduling with A Perturbed Utility Route Choice Model."'
 
 - date: 2026-07-20
-  url: ""
-  en: 'Presented at ICMC2026: International Choice Modeling Conference 2026, Gold Coast, Australia. "Perturbed Utility Route Choice for Activity Scheduling."'
-  ja: '学会発表しました＠ICMC2026: International Choice Modeling Conference 2026, Gold Coast, Australia. "Perturbed Utility Route Choice for Activity Scheduling."'
+  type: talk
+  title: Perturbed Utility Route Choice for Activity Scheduling
+  venue: ICMC2026, Gold Coast, Australia
 
 - date: 2025-11-21
+  type: paper
+  title: "Charging behavior differences between BEVs and PHEVs: Evidence from vehicle log data"
+  venue: Transportation Research Part D
   url: https://doi.org/10.1016/j.trd.2025.105094
-  en: 'A new paper was published in Transportation Research Part D. "Charging behavior differences between BEVs and PHEVs: Evidence from vehicle log data."'
-  ja: '新しい論文をTransportation Research Part Dに発表しました．"Charging behavior differences between BEVs and PHEVs: Evidence from vehicle log data."'
 
 - date: 2025-09-01
+  type: visit
+  title:
+    en: Guest researcher at the Technical University of Denmark (Sep. 2025 – Feb. 2026)
+    ja: デンマーク工科大学（DTU）客員研究員（2025/9 – 2026/2）
+  venue: Transportation Systems Modelling Group, DTU
   url: https://www.man.dtu.dk/english/about-us/department-organisation/divisions/transportation-science/transportation-systems-modelling
-  en: 'Joined the Transportation Systems Modelling Group, Technical University of Denmark (DTU), as a guest researcher (September 2025 – February 2026).'
-  ja: '9月から2月まで，Technical University of Denmark (DTU)のTransportation Systems Modelling groupで客員研究員をしています．'
 
 - date: 2025-06-10
+  type: talk
+  title: Endogenizing Choice Set Formation Using the Perturbed Utility Model
+  venue: hEART2025, Munich, Germany
   url: https://heart-web.org/abstracts/2025/hEART_2025_shortpaper_22.html
-  en: 'Presented at hEART2025: 13th Symposium of the European Association for Research in Transportation, Munich, Germany. "Endogenizing Choice Set Formation Using the Perturbed Utility Model."'
-  ja: '学会発表しました＠hEART2025: 13th Symposium of the European Association for Research in Transportation, Munich, Germany. "Endogenizing Choice Set Formation Using the Perturbed Utility Model."'
 
 - date: 2025-03-03
+  type: preprint
+  title: Automated Choice Set Restriction with a Perturbed Utility Model Representing Zero Probabilities
+  venue: SSRN
   url: https://doi.org/10.2139/ssrn.5163639
-  en: 'A new preprint was posted on SSRN. "Automated Choice Set Restriction with a Perturbed Utility Model Representing Zero Probabilities."'
-  ja: '新しいプレプリントをSSRNに発表しました．"Automated Choice Set Restriction with a Perturbed Utility Model Representing Zero Probabilities."'
 
 - date: 2024-11-16
-  url: ""
-  en: 'Presented at the 70th Conference of Infrastructure Planning and Management (Autumn), Okayama, Japan (in Japanese).'
-  ja: '学会発表しました＠第70回土木計画学研究発表会・秋大会，岡山．「摂動効用モデルによる選択集合形成過程の内生化」'
+  type: talk
+  title:
+    en: 摂動効用モデルによる選択集合形成過程の内生化 (in Japanese)
+    ja: 摂動効用モデルによる選択集合形成過程の内生化
+  venue:
+    en: The 70th Conference of Infrastructure Planning and Management (Autumn), Okayama
+    ja: 第70回土木計画学研究発表会・秋大会，岡山
 
 - date: 2024-04-08
+  type: seminar
+  title: "Perturbed Utility Models: Representing Zero Flow in Stochastic User Equilibrium and Estimating Choice Sets"
+  venue: CCE Seminar, University of Copenhagen, Denmark
   url: https://www.economics.ku.dk/research/researchcentres/cce/events-in-cce/aoi-watanabe-toyota-labs/
-  en: 'Gave a seminar talk at the Centre for Computational Economics (CCE), University of Copenhagen, Denmark. "Perturbed Utility Models: Representing Zero Flow in Stochastic User Equilibrium and Estimating Choice Sets."'
-  ja: 'セミナー発表しました＠Centre for Computational Economics (CCE) seminar, University of Copenhagen, Denmark. "Perturbed Utility Models: Representing Zero Flow in Stochastic User Equilibrium and Estimating Choice Sets."'
 
 - date: 2024-04-02
+  type: talk
+  title: "Zero-Flow Representation in Stochastic User Equilibrium: A Perturbed Utility Model Approach"
+  venue: ICMC2024, Puerto Varas, Chile
   url: https://icmc2024.cl/33/default/inicio
-  en: 'Presented at ICMC2024: International Choice Modeling Conference 2024, Puerto Varas, Chile. "Zero-Flow Representation in Stochastic User Equilibrium: A Perturbed Utility Model Approach."'
-  ja: '学会発表しました＠ICMC2024: International Choice Modeling Conference 2024, Puerto Varas, Chile. "Zero-Flow Representation in Stochastic User Equilibrium: A Perturbed Utility Model Approach."'

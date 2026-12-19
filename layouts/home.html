@@ -18,14 +18,13 @@
 
 <section>
   <h2>{{ i18n "updates" }}</h2>
-  <ul class="news">
-    {{ $lang := site.Language.Lang }}
-    {{ range hugo.Data.news }}
-      <li>
-        <time datetime="{{ .date }}">{{ (time.AsTime .date).Format (i18n "dateFormat") }}</time>
-        <span>{{ index . $lang }}{{ with .url }} <a href="{{ . }}" class="more">[link]</a>{{ end }}</span>
-      </li>
-    {{ end }}
-  </ul>
+  {{ $n := 6 }}
+  {{ partial "news.html" (first $n hugo.Data.news) }}
+  {{ with after $n hugo.Data.news }}
+    <details class="news-more">
+      <summary>{{ i18n "earlierUpdates" }}</summary>
+      {{ partial "news.html" . }}
+    </details>
+  {{ end }}
 </section>
 {{ end }}

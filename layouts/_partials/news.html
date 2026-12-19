@@ -1,0 +1,22 @@
+{{- $lang := site.Language.Lang -}}
+{{- $prev := 0 -}}
+{{- range . -}}
+  {{- $d := time.AsTime .date -}}
+  {{- if ne $d.Year $prev -}}
+    {{- if $prev }}</ul>{{ end -}}
+    <h3 class="news-year">{{ $d.Year }}</h3>
+    <ul class="news">
+    {{- $prev = $d.Year -}}
+  {{- end -}}
+  {{- $title := .title -}}{{- if reflect.IsMap .title }}{{ $title = index .title $lang }}{{ end -}}
+  {{- $venue := .venue -}}{{- if reflect.IsMap .venue }}{{ $venue = index .venue $lang }}{{ end }}
+  <li>
+    <time datetime="{{ .date }}">{{ $d.Format (i18n "monthDayFormat") }}</time>
+    <div>
+      <span class="badge badge-{{ .type }}">{{ i18n (printf "news_%s" .type) }}</span>
+      {{ with .url }}<a class="news-title" href="{{ . }}">{{ $title }}</a>{{ else }}<span class="news-title">{{ $title }}</span>{{ end }}
+      {{ with $venue }}<span class="news-venue">{{ . }}</span>{{ end }}
+    </div>
+  </li>
+{{- end -}}
+{{- if $prev }}</ul>{{ end -}}
