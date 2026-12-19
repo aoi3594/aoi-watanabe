@@ -1,6 +1,6 @@
 ---
 title: "Aoi Watanabe"
-keywords: ["Transportation", "Discrete Choice Modeling", "Perturbed Utility", "Activity Scheduling", "Network Equilibrium"]
+keywords: ["Travel Behavior", "Discrete Choice Modeling", "Perturbed Utility", "Network Equilibrium", "Mobility Data Analytics"]
 affiliations:
   - role: "Researcher, Social Systems Research Domain"
     org: "Toyota Central R&D Labs., Inc."
