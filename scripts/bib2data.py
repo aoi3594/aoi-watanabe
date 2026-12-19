@@ -62,11 +62,15 @@ def category_of(entry) -> str:
     return TYPE_DEFAULT.get(entry["ENTRYTYPE"], "other")
 
 
-def venue_of(entry) -> str:
+def venue_of(entry, en=False) -> str:
+    sfx = "en" if en else ""
     if entry["ENTRYTYPE"] == "patent":
-        return clean(entry.get("number", ""))
+        return clean(entry.get("number" + sfx, ""))
     parts = []
-    main = entry.get("journal") or entry.get("booktitle") or entry.get("howpublished") or entry.get("publisher")
+    main = (entry.get("journal" + sfx) or entry.get("booktitle" + sfx)
+            or entry.get("howpublished" + sfx) or entry.get("publisher" + sfx))
+    if en and not main:
+        return ""
     if main:
         parts.append(clean(main))
     for field in ("volume", "pages"):
@@ -92,6 +96,7 @@ def main() -> None:
         doi = clean(fields.get("doi", ""))
         url = clean(fields.get("url", "")) or (f"https://doi.org/{doi}" if doi else "")
         authors = [format_author(a) for a in re.split(r"\s+and\s+", fields.get("author", "")) if a.strip()]
+        authors_en = [format_author(a) for a in re.split(r"\s+and\s+", fields.get("authoren", "")) if a.strip()]
         year = clean(fields.get("year", ""))
         items.append({
             "key": e.key,
@@ -100,7 +105,11 @@ def main() -> None:
             "authors": authors,
             "title": clean(fields.get("title", "")),
             "venue": venue_of(fields),
-            "venue_en": clean(fields.get("numberen", "")),
+            "venue_en": venue_of(fields, en=True),
+            "authors_en": authors_en,
+            "title_en": clean(fields.get("titleen", "")),
+            "location_en": clean(fields.get("addressen", "")),
+            "note_en": clean(fields.get("noteen", "")),
             "location": clean(fields.get("address", "")),
             "note": clean(fields.get("note", "")),
             "date": clean(fields.get("date", "")),

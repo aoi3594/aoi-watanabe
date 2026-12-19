@@ -1,19 +1,31 @@
 {{ define "main" }}
+{{ $en := eq site.Language.Lang "en" }}
 <article>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  {{ $page := . }}
   {{ range hugo.Data.publications }}
-    <h2>{{ i18n (printf "cat_%s" .category) }}</h2>
+    {{ $cat := .category }}
+    <h2>{{ i18n (printf "cat_%s" $cat) }}</h2>
     <ol class="pubs">
       {{ range .items }}
+        {{ $authors := .authors }}{{ $title := .title }}{{ $venue := .venue }}{{ $loc := .location }}{{ $note := .note }}
+        {{ if $en }}
+          {{ with .authors_en }}{{ $authors = . }}{{ end }}
+          {{ with .title_en }}{{ $title = . }}{{ end }}
+          {{ with .venue_en }}{{ $venue = . }}{{ end }}
+          {{ with .location_en }}{{ $loc = . }}{{ end }}
+          {{ with .note_en }}{{ $note = . }}{{ end }}
+        {{ end }}
         <li>
-          <span class="authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if $a.self }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}</span>
+          <span class="authors">{{ range $i, $a := $authors }}{{ if $i }}, {{ end }}{{ if $a.self }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}</span>
           ({{ .year }}).
-          {{ if .url }}<a class="title" href="{{ .url }}">{{ .title }}</a>{{ else }}<span class="title">{{ .title }}</span>{{ end }}{{ if not (findRE `[?!？！。]$` .title) }}.{{ end }}
-          {{ $venue := .venue }}{{ if and (eq site.Language.Lang "en") .venue_en }}{{ $venue = .venue_en }}{{ end }}{{ with $venue }}<em>{{ . }}</em>{{ end }}{{ with .location }}, {{ . }}{{ end }}{{ if and (eq .category "patent") .date }}, {{ printf (i18n "publishedOn") ((time.AsTime .date).Format (i18n "dateFormat")) }}{{ end }}{{ with .note }} ({{ . }}){{ end }}.
+          {{ if .url }}<a class="title" href="{{ .url }}">{{ $title }}</a>{{ else }}<span class="title">{{ $title }}</span>{{ end }}{{ if not (findRE `[?!？！。]$` $title) }}.{{ end }}
+          {{ with $venue }}<em>{{ . }}</em>{{ end }}{{ with $loc }}, {{ . }}{{ end }}{{ if and (eq $cat "patent") .date }}, {{ printf (i18n "publishedOn") ((time.AsTime .date).Format (i18n "dateFormat")) }}{{ end }}{{ with $note }} ({{ . }}){{ end }}.
         </li>
       {{ end }}
     </ol>
+    {{ if eq $cat "patent" }}{{ with $page.Params.patentRelated }}<p class="related">{{ . | markdownify }}</p>{{ end }}{{ end }}
   {{ end }}
 </article>
 {{ end }}
