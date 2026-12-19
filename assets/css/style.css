@@ -109,6 +109,7 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); text-decoratio
 }
 .badge-paper, .badge-preprint { background: #e9f4ee; color: #1e6b45; }
 .badge-visit { background: #f6efe4; color: #8a5a14; }
+.badge-patent { background: #f1ecf7; color: #5b3f8a; }
 .news-title { font-weight: 600; line-height: 1.55; }
 a.news-title { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a.news-title:hover { color: var(--accent); text-decoration-color: currentColor; }
