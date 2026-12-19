@@ -20,7 +20,7 @@ DST = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "publications.
 # 自分の名前（太字にする）
 SELF_NAMES = {("watanabe", "aoi"), ("渡邉", "葵"), ("渡辺", "葵")}
 
-CATEGORIES = ["preprint", "journal", "conference", "nonrefereed", "patent", "other"]
+CATEGORIES = ["journal", "preprint", "conference", "nonrefereed", "patent", "other"]
 TYPE_DEFAULT = {
     "article": "journal",
     "inproceedings": "conference",
