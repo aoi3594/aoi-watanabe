@@ -10,17 +10,21 @@
 
 - date: 2026-12-17
   type: patent
-  title: センサ情報統合装置、センサ情報を統合する方法、及びコンピュータプログラム
+  title:
+    en: Sensor Information Integration Device, Method for Integrating Sensor Information, and Computer Program
+    ja: センサ情報統合装置、センサ情報を統合する方法、及びコンピュータプログラム
   venue:
-    en: Patent application published, JP 2026-195911 A
+    en: Patent application published, JP 2026-195911 A (in Japanese)
     ja: 特許出願公開，特開2026-195911
   url: https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2026-195911/11/ja
 
 - date: 2026-12-04
   type: patent
-  title: 滞在時間推定装置、滞在時間推定方法、およびコンピュータプログラム
+  title:
+    en: Stay Time Estimation Device, Stay Time Estimation Method, and Computer Program
+    ja: 滞在時間推定装置、滞在時間推定方法、およびコンピュータプログラム
   venue:
-    en: Patent application published, JP 2026-188720 A
+    en: Patent application published, JP 2026-188720 A (in Japanese)
     ja: 特許出願公開，特開2026-188720
   url: https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2026-188720/11/ja
 
@@ -64,7 +68,7 @@
 - date: 2024-11-16
   type: talk
   title:
-    en: 摂動効用モデルによる選択集合形成過程の内生化 (in Japanese)
+    en: Endogenizing the Choice Set Formation Process with a Perturbed Utility Model (in Japanese)
     ja: 摂動効用モデルによる選択集合形成過程の内生化
   venue:
     en: The 70th Conference of Infrastructure Planning and Management (Autumn), Okayama
