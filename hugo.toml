@@ -29,7 +29,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     [languages.en.params]
       name = "Aoi Watanabe"
       altName = "渡邉 葵"
-      description = "Aoi Watanabe is a researcher at Toyota Central R&D Labs., working on transportation, behavioral modeling, traffic assignment and perturbed utility models."
+      description = "Aoi Watanabe is a researcher at Toyota Central R&D Labs., working on transportation, discrete choice modeling, perturbed utility, activity scheduling and network equilibrium."
     [[languages.en.menus.main]]
       name = "Home"
       pageRef = "/"
@@ -55,7 +55,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     [languages.ja.params]
       name = "渡邉 葵"
       altName = "Aoi Watanabe"
-      description = "渡邉 葵（豊田中央研究所 研究員）のウェブサイト。都市と交通、行動モデル、交通量配分、摂動効用モデルの研究。"
+      description = "渡邉 葵（豊田中央研究所 研究員）のウェブサイト。都市と交通、離散選択モデル、摂動効用、アクティビティスケジューリング、ネットワーク均衡の研究。"
     [[languages.ja.menus.main]]
       name = "ホーム"
       pageRef = "/"
