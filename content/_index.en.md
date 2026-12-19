@@ -1,6 +1,6 @@
 ---
 title: "Aoi Watanabe"
-keywords: ["Transportation", "Behavioral Modeling", "Traffic Assignment", "Perturbed Utility Models"]
+keywords: ["Transportation", "Behavioral Modeling", "Traffic Assignment", "Perturbed Utility"]
 ---
 
 Aoi Watanabe is a researcher in the Social Systems Research Domain at [Toyota Central R&D Labs., Inc.](https://www.tytlabs.co.jp/en/)
